@@ -1,15 +1,45 @@
+**English** | [Polski](README.pl.md)
+
 # 3ProxyUpdater
 
-Wydania instalatora **3proxy-panel** (Windows 10/11, 64-bit) oraz plik `latest.json`, z którego panel
-dowiaduje się o nowej wersji.
+Installer releases of **3proxy-panel**, a Windows panel that configures and supervises a local
+[3proxy](https://github.com/3proxy/3proxy). This repository holds only the releases and `latest.json`, the file
+from which an installed panel learns about a new version.
 
-- Pobieranie: [najnowsze wydanie](https://github.com/SammySamuel/3ProxyUpdater/releases/latest)
-- Zainstalowany panel (od 2.5.0.0) aktualizuje się sam: **Pomoc → Sprawdź aktualizacje**.
-- Instalator jest podpisany własnym certyfikatem, dlatego Windows może pokazać „nieznany wydawca”.
+**[Download the latest release](https://github.com/SammySamuel/3ProxyUpdater/releases/latest)**
 
-Paczka zawiera m.in. [3proxy](https://github.com/3proxy/3proxy) oraz Qt / PySide6 (LGPL), na ich licencjach.
+## Requirements
 
----
+- Windows 10 or 11, 64-bit
+- Administrator rights
 
-Installer releases of **3proxy-panel** and the `latest.json` update feed. Installed panels (2.5.0.0 and later)
-update themselves from **Help → Check for updates**.
+## Installation
+
+1. Download `3proxy-panel-setup-<version>.exe` from the latest release.
+2. Run it and follow the wizard (English or Polish).
+
+The installer is signed with the author's own certificate, so Windows may show "Unknown publisher".
+
+## Updates
+
+Version 2.5.0.0 and later check for a new release when the panel opens. You can also use
+**Help → Check for updates**. Nothing is installed without your consent. The download is verified (SHA-256 and
+signature) before it runs.
+
+**Install manually** (run the new installer over the existing installation, no uninstall needed) when:
+
+- your version is older than 2.5.0.0: it has no updater. Do not uninstall it first, the uninstaller of versions up
+  to 2.4.1.0 fails;
+- the update check fails on a computer that reaches GitHub only through the panel's own 3proxy (fixed in 2.5.0.4).
+
+Settings, the saved password and logs are kept.
+
+## Network access
+
+The update needs HTTPS access to `github.com`, `objects.githubusercontent.com` and
+`release-assets.githubusercontent.com`.
+
+## Third-party components
+
+The package contains [3proxy](https://github.com/3proxy/3proxy), Qt / PySide6 (LGPL) and other components, each
+under its own license.
